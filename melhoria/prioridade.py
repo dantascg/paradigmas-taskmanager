@@ -28,3 +28,20 @@ def ajustar_prioridade_texto(prioridade_base, prazo_texto, agora):
     return ajustar_prioridade(
         prioridade_base, datetime.strptime(prazo_texto, FORMATO_DATA), agora
     )
+
+
+def ordenar_por_prioridade(tarefas, agora):
+    """Devolve uma NOVA lista ordenada (prioridade efetiva desc., prazo asc.).
+
+    Não altera a lista nem os dicionários recebidos (imutabilidade);
+    usa sorted() com função de chave (alta ordem).
+    """
+    def efetiva(t):
+        return ajustar_prioridade_texto(t["priority"], t["due_date"], agora)
+
+    ajustadas = [{**t, "priority": efetiva(t)} for t in tarefas]
+    return sorted(
+        ajustadas,
+        key=lambda t: (-NIVEIS.index(t["priority"]),
+                       datetime.strptime(t["due_date"], FORMATO_DATA)),
+    )
