@@ -23,10 +23,10 @@ for agora in [datetime(2025, 10, 20, 14), datetime(2025, 10, 25, 20), datetime(2
 
 print("\nOrdenação pura (a lista original continua intacta):")
 tarefas = [
-    {"id": 1, "title": "Relatório", "priority": "Low", "due_date": PRAZO},
-    {"id": 2, "title": "Slides", "priority": "Med", "due_date": "30-10-2025 10:00"},
-    {"id": 3, "title": "Revisão", "priority": "High", "due_date": "01-11-2025 10:00"},
+    {"id": 1, "title": "Pagar conta de luz", "priority": "Low", "due_date": PRAZO},
+    {"id": 2, "title": "Lavar roupa", "priority": "Med", "due_date": "30-10-2025 10:00"},
+    {"id": 3, "title": "Estudar para a prova", "priority": "High", "due_date": "01-11-2025 10:00"},
 ]
 for t in ordenar_por_prioridade(tarefas, datetime(2025, 10, 26, 13, 0)):
-    print(f"  #{t['id']} {t['title']:<10} {t['priority']:<5} {t['due_date']}")
+    print(f"  #{t['id']} {t['title']:<22} {t['priority']:<5} {t['due_date']}")
 print("Lista original:", [t["priority"] for t in tarefas])
