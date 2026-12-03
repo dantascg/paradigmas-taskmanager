@@ -1,4 +1,4 @@
-"""Compara a versão ORIGINAL com a MELHORADA usando os mesmos casos."""
+"""Compara ORIGINAL x MELHORIA usando os mesmos casos."""
 import copy
 import os
 import sys
@@ -24,6 +24,7 @@ AGORAS = [
 
 class TestOriginalVsMelhoria(unittest.TestCase):
     def test_mesmos_resultados(self):
+        """Testa que ORIGINAL e MELHORIA devolvem os mesmos resultados."""
         for agora in AGORAS:
             original = carregar_adjust_priority(agora)
             for base in ["Low", "Med", "High"]:
@@ -33,12 +34,14 @@ class TestOriginalVsMelhoria(unittest.TestCase):
                     self.assertEqual(ajustar_prioridade_texto(base, PRAZO, agora), esperado)
 
     def test_original_altera_a_tarefa(self):
+        """Testa que ORIGINAL altera a tarefa recebida."""
         original = carregar_adjust_priority(datetime(2025, 10, 26, 13, 0))
         t = {"priority": "Low", "due_date": PRAZO}
         original(t)
-        self.assertEqual(t["priority"], "High")  # efeito colateral
+        self.assertEqual(t["priority"], "High")  # mostra o efeito colateral da ORIGINAL
 
     def test_melhoria_nao_altera_a_lista(self):
+        """Testa que MELHORIA preserva a lista original ao ordenar."""
         tarefas = [
             {"id": 1, "priority": "Low", "due_date": PRAZO},
             {"id": 2, "priority": "Med", "due_date": "30-10-2025 10:00"},

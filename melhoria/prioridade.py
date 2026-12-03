@@ -1,10 +1,13 @@
-"""Função pura de ajuste de prioridade (melhoria sobre o Task Manager de Sheikh-H, MIT).
+"""Ajusta prioridades sem efeitos colaterais.
 
-Regra descrita no README do projeto original:
-  - 1 dia antes do prazo: prioridade sobe 1 nível
-  - 1 hora antes do prazo: sobe mais 1 nível (máximo = High)
+Conceitos usados:
+- pureza: recebe os dados e devolve o resultado sem ler arquivos ou usar o relógio do sistema.
+- imutabilidade: não altera as tarefas nem os dicionários recebidos.
+- alta ordem/lambda: usa uma função de chave para ordenar as tarefas.
 
-Pura = não lê arquivo, não imprime, não usa datetime.now() e não altera os argumentos.
+Regras:
+- 1 dia antes do prazo -> sobe 1 nível.
+- 1 hora antes do prazo -> sobe mais 1 nível (máximo = High).
 """
 from datetime import datetime, timedelta
 
@@ -13,7 +16,7 @@ FORMATO_DATA = "%d-%m-%Y %H:%M"
 
 
 def ajustar_prioridade(prioridade_base, prazo, agora):
-    """Devolve a prioridade efetiva dado a base, o prazo e o instante atual."""
+    """Devolve a prioridade efetiva a partir da base, do prazo e do instante atual."""
     nivel = NIVEIS.index(prioridade_base)
     restante = prazo - agora
     if restante <= timedelta(days=1):
@@ -24,18 +27,14 @@ def ajustar_prioridade(prioridade_base, prazo, agora):
 
 
 def ajustar_prioridade_texto(prioridade_base, prazo_texto, agora):
-    """Versão para o formato do tasks.json ('26-10-2025 14:00')."""
+    """Devolve a prioridade efetiva para uma data no formato do tasks.json."""
     return ajustar_prioridade(
         prioridade_base, datetime.strptime(prazo_texto, FORMATO_DATA), agora
     )
 
 
 def ordenar_por_prioridade(tarefas, agora):
-    """Devolve uma NOVA lista ordenada (prioridade efetiva desc., prazo asc.).
-
-    Não altera a lista nem os dicionários recebidos (imutabilidade);
-    usa sorted() com função de chave (alta ordem).
-    """
+    """Devolve uma nova lista ordenada por prioridade efetiva e prazo."""
     def efetiva(t):
         return ajustar_prioridade_texto(t["priority"], t["due_date"], agora)
 

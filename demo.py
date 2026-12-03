@@ -1,6 +1,6 @@
-"""Demonstração: versão original x melhorada, lado a lado.
+"""Demonstra ORIGINAL x MELHORIA lado a lado.
 
-Execute: python demo.py
+A tabela mostra as prioridades de cada versão e a tarefa após ORIGINAL. A ordenação mostra a nova lista produzida por MELHORIA e confirma que a lista original continua intacta.
 """
 import os
 import sys
